@@ -13,7 +13,7 @@ public class ArrayListDequeTests extends DequeTests {
     }
 
     @Test
-    @Disabled
+    //@Disabled
     void browserHistoryRuntimeSimulation() {
         Deque<String> deque = createDeque();
 

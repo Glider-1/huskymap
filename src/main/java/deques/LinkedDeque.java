@@ -33,15 +33,27 @@ public class LinkedDeque<E> implements Deque<E> {
     @Override
     public void addFirst(E element) {
         size += 1;
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        // init new first node between the front sentinel node and first node
+        Node<E> newFirst = new Node<>(element, front, front.next);
+
+        // front.next is the current first node; we're adding a new first node so
+        // we need to make the node previous to current first the new first node
+        front.next.prev = newFirst;
+        // then point the first node signifier to the new first node
+        front.next = newFirst;
     }
 
     @Override
     public void addLast(E element) {
         size += 1;
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        // init new last node between the last node and the back sentinel node
+        Node<E> newLast = new Node<>(element, back.prev, back);
+
+        // back.prev is the current last node; we're adding a new last node
+        // we need to make the node after current last the new last node
+        back.prev.next = newLast;
+        // then point the last node signifier to the new last node
+        back.prev = newLast;
     }
 
     @Override
@@ -50,8 +62,17 @@ public class LinkedDeque<E> implements Deque<E> {
             return null;
         }
         size -= 1;
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+
+        // identify first node + value
+        Node<E> firstNode = front.next;
+        E val = firstNode.value;
+
+        // set the new first node to the current second node
+        front.next = front.next.next;
+        // move the front sentinel node to in front of the current second node
+        front.next.prev = front;
+        
+        return val;
     }
 
     @Override
@@ -60,8 +81,17 @@ public class LinkedDeque<E> implements Deque<E> {
             return null;
         }
         size -= 1;
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        
+        // identify last node + value
+        Node<E> lastNode = back.prev;
+        E val = lastNode.value;
+
+        // set the new last node to the current second-to-last node
+        back.prev = back.prev.prev;
+        // move the back sentinel node to behind the second-to-last node
+        lastNode.prev.next = back;
+
+        return val;
     }
 
     @Override

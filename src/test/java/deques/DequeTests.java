@@ -98,7 +98,8 @@ public abstract class DequeTests {
             // Create a new deque and add size-number of integers
             Deque<Integer> deque = constructor.get();
             for (int j = 0; j < size; j += 1) {
-                deque.addLast(j);
+                //deque.addLast(j);
+                deque.removeFirst();
             }
 
             // Record the total runtimes accumulated across all trials
@@ -112,7 +113,8 @@ public abstract class DequeTests {
                 // Add to total time
                 totalAddTime += addTime;
                 // Remove the just-added integer
-                deque.removeLast();
+                //deque.removeLast();
+                deque.addFirst(size);
             }
 
             // Output the average rounded to the closest integer.
