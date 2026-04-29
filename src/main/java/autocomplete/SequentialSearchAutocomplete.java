@@ -32,13 +32,27 @@ public class SequentialSearchAutocomplete implements Autocomplete {
 
     @Override
     public void addAll(Collection<? extends CharSequence> terms) {
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        
+        elements.addAll(terms);
     }
 
     @Override
     public List<CharSequence> allMatches(CharSequence prefix) {
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+            
+        List<CharSequence> prefixMatches = new ArrayList<>();
+
+        // if null or empty return empty list
+        if (prefix == null || prefix.length() == 0) {
+            return prefixMatches;
+        }
+
+        // check each term for prefix match and add to result if match
+        for (CharSequence element : elements) {
+
+            if (Autocomplete.isPrefixOf(prefix, element)) {
+                prefixMatches.add(element);
+            }
+        }
+        return prefixMatches;
     }
 }
