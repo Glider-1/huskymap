@@ -101,11 +101,12 @@ public class TernarySearchTreeAutocomplete implements Autocomplete {
 
         char currentChar = prefix.charAt(index);
 
-        // search left/mid/right depending on char comparison
+        // recurse search left/mid/right depending on char comparison
         if (currentChar < node.data) {
             return findNode(node.left, prefix, index);
         } else if (currentChar > node.data) {
             return findNode(node.right, prefix, index);
+
         } else {
             // if mid and last char in prefix return node
             if (index >= prefix.length() - 1) {
@@ -123,14 +124,20 @@ public class TernarySearchTreeAutocomplete implements Autocomplete {
             return;
         }
 
+        // recurse search left (smaller) branch for more matches with current path
         collect(node.left, currentPath, prefixMatches);
 
+        // add current node char to path and if term, then add to result
         currentPath.append(node.data);
         if (node.isTerm) {
             prefixMatches.add(currentPath.toString());
         }
+
+        // recurse search mid branch for more matches with current path
         collect(node.mid, currentPath, prefixMatches);
         currentPath.deleteCharAt(currentPath.length() - 1);
+
+        // recurse search right (larger) branch for more matches with current path
         collect(node.right, currentPath, prefixMatches);
     }   
 
