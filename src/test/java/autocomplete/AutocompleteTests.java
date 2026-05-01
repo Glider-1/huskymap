@@ -1,5 +1,8 @@
 package autocomplete;
 
+
+import org.junit.jupiter.api.Test;
+
 import net.jqwik.api.*;
 import net.jqwik.api.constraints.AlphaChars;
 import net.jqwik.api.constraints.StringLength;
@@ -90,6 +93,21 @@ public abstract class AutocompleteTests {
      */
     void assertAllMatches(String prefix) {
         List<CharSequence> expected = reference.allMatches(prefix);
+        List<CharSequence> actual = testing.allMatches(prefix);
+        assertEquals(expected.size(), actual.size());
+        assertTrue(expected.containsAll(actual));
+        assertTrue(actual.containsAll(expected));
+    }
+
+    @Test
+    void simpleTest() {
+        List<CharSequence> terms = List.of(
+            "alpha", "delta", "do", "cats", "dodgy", "pilot", "dog"
+        );
+        CharSequence prefix = "do";
+        List<CharSequence> expected = List.of("do", "dodgy", "dog");
+    
+        Autocomplete testing = createAutocomplete(terms);
         List<CharSequence> actual = testing.allMatches(prefix);
         assertEquals(expected.size(), actual.size());
         assertTrue(expected.containsAll(actual));

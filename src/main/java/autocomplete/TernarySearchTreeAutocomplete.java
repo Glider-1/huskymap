@@ -123,14 +123,20 @@ public class TernarySearchTreeAutocomplete implements Autocomplete {
             return;
         }
 
+        // recurse to left branch (alphabetically before)
         collect(node.left, currentPath, prefixMatches);
 
+        // append current char to string path
         currentPath.append(node.data);
+        // if at terminal, add string to found prefixes
         if (node.isTerm) {
             prefixMatches.add(currentPath.toString());
         }
+        // recurse middle branch (next char) + backtrack up to return to level
         collect(node.mid, currentPath, prefixMatches);
         currentPath.deleteCharAt(currentPath.length() - 1);
+
+        // recurse right branch (alphabetically after)
         collect(node.right, currentPath, prefixMatches);
     }   
 
