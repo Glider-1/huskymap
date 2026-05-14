@@ -41,20 +41,24 @@ public class UnsortedArrayMinPQ<E> implements MinPQ<E> {
         if (contains(element)) {
             throw new IllegalArgumentException("Already contains " + element);
         }
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        elements.add(new PriorityNode<>(element, priority));
     }
 
     @Override
     public boolean contains(E element) {
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        return elements.contains(new PriorityNode<>(element, 0));
     }
 
     @Override
     public double getPriority(E element) {
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        
+        // iterate through elements; if element found return priority
+        for (PriorityNode<E> node : elements) {
+            if (node.getElement().equals(element)) {
+                return node.getPriority();
+            }
+        }
+        throw new NoSuchElementException(element + " not in priority queue");
     }
 
     @Override
@@ -62,8 +66,10 @@ public class UnsortedArrayMinPQ<E> implements MinPQ<E> {
         if (isEmpty()) {
             throw new NoSuchElementException("PQ is empty");
         }
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        // get index of min element in elements
+        // return element of min
+        int minIndex = getMinIndex();
+        return elements.get(minIndex).getElement();
     }
 
     @Override
@@ -71,8 +77,23 @@ public class UnsortedArrayMinPQ<E> implements MinPQ<E> {
         if (isEmpty()) {
             throw new NoSuchElementException("PQ is empty");
         }
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        // get index of min element in elements
+        // remove min and return element of min
+        int minIndex = getMinIndex();
+        return elements.remove(minIndex).getElement();
+    }
+
+    // helper method to get the index of min element in elements
+    private int getMinIndex() {
+
+        // iterate through all elements; if element < min, set to the new min
+        int minIndex = 0;
+        for (int i = 1; i < elements.size(); i++) {
+            if (elements.get(i).getPriority() < elements.get(minIndex).getPriority()) {
+                minIndex = i;
+            }
+        }
+        return minIndex;
     }
 
     @Override
@@ -80,14 +101,19 @@ public class UnsortedArrayMinPQ<E> implements MinPQ<E> {
         if (!contains(element)) {
             throw new NoSuchElementException("PQ does not contain " + element);
         }
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        // iterate through elements
+        // if element found, change priority and return
+        for (PriorityNode<E> node : elements) {
+            if (node.getElement().equals(element)) {
+                node.setPriority(priority);
+                return;
+            }
+        }
     }
 
     @Override
     public int size() {
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        return elements.size();
     }
 
     @Override
