@@ -70,7 +70,16 @@ public class GenerativeSeamFinder implements SeamFinder {
             @Override
             public List<Edge<Node>> neighbors(Picture picture, EnergyFunction f) {
                 // TODO: Replace with your code
-                throw new UnsupportedOperationException("Not implemented yet");
+                List<Edge<Node>> result = new ArrayList<>();
+
+                for (int y = 0; y < picture.height(); y++) {
+                    Pixel pixel = new Pixel(0, y);
+                    double weight = f.apply(picture, 0, y);
+
+                    result.add(new Edge<>(this, pixel, weight));
+                }
+
+                return result;
             }
         };
         /**
@@ -80,7 +89,7 @@ public class GenerativeSeamFinder implements SeamFinder {
             @Override
             public List<Edge<Node>> neighbors(Picture picture, EnergyFunction f) {
                 // TODO: Replace with your code
-                throw new UnsupportedOperationException("Not implemented yet");
+                return new ArrayList<>();
             }
         };
 
@@ -127,7 +136,28 @@ public class GenerativeSeamFinder implements SeamFinder {
             @Override
             public List<Edge<Node>> neighbors(Picture picture, EnergyFunction f) {
                 // TODO: Replace with your code
-                throw new UnsupportedOperationException("Not implemented yet");
+                List<Edge<Node>> result = new ArrayList<>();
+
+                // Rightmost column connects to sink
+                if (x == picture.width() - 1) {
+                    result.add(new Edge<>(this, sink, 0));
+                    return result;
+                }
+
+                // right-up, right-middle, right-down
+                for (int dy = -1; dy <= 1; dy++) {
+                    int ny = y + dy;
+                    int nx = x + 1;
+
+                    if (ny >= 0 && ny < picture.height()) {
+                        Pixel neighbor = new Pixel(nx, ny);
+                        double weight = f.apply(picture, nx, ny);
+
+                        result.add(new Edge<>(this, neighbor, weight));
+                    }
+                }
+
+                return result;
             }
 
             @Override
