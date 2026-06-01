@@ -3,6 +3,7 @@ stages:
   - Autocomplete
   - Priority Queues
   - Shortest Paths
+  - BYOF
 
 workflow:
   auto_cancel:
@@ -121,4 +122,13 @@ DynamicProgrammingSeamFinderTests:
         - src/main/java/graphs/**/*.java
         - src/main/java/seamfinding/**/*.java
   script: ./gradlew --warning-mode=all test --tests "seamfinding.DynamicProgrammingSeamFinderTests"
+  when: always
+
+SimpleFlattestRouteFinderTests:
+  stage: BYOF
+  rules:
+    - changes:
+        - src/main/java/flattestroute/**/*.java
+        - src/test/java/flattestroute/**/*.java
+  script: ./gradlew --warning-mode=all test --tests "flattestroute.SimpleFlattestRouteFinderTests"
   when: always
