@@ -21,7 +21,7 @@ dependencies {
     implementation("org.slf4j:slf4j-simple:2.0.17")
 
     testImplementation("org.junit.jupiter:junit-jupiter:5.14.3")
-    testImplementation("net.jqwik:jqwik:1.9.3")
+    testImplementation("net.jqwik:jqwik:1.10.1")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
